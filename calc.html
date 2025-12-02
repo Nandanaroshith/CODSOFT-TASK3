@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f2f2f2;
+    font-family: Arial, sans-serif;
+}
+
+.calculator {
+    width: 270px;
+    padding: 15px;
+    background: #db8ff0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+#display {
+    width: 250px;
+    height: 60px;
+    font-size: 24px;
+    margin-bottom: 15px;
+    text-align: right;
+    padding: 10px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    background: #e0e0e0;
+    cursor: pointer;
+}
+
+.op {
+    background: rgb(251, 253, 127);
+}
+
+.equal {
+    grid-column: span 4;
+    background: #4CAF50;
+    color: white;
+}
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" disabled>
+
+    <div class="buttons">
+        <button class="btn" data-value="7">7</button>
+        <button class="btn" data-value="8">8</button>
+        <button class="btn" data-value="9">9</button>
+        <button class="btn op" data-value="/">/</button>
+
+        <button class="btn" data-value="4">4</button>
+        <button class="btn" data-value="5">5</button>
+        <button class="btn" data-value="6">6</button>
+        <button class="btn op" data-value="*">*</button>
+
+        <button class="btn" data-value="1">1</button>
+        <button class="btn" data-value="2">2</button>
+        <button class="btn" data-value="3">3</button>
+        <button class="btn op" data-value="-">-</button>
+
+        <button class="btn" data-value="0">0</button>
+        <button class="btn" data-value=".">.</button>
+        <button class="btn" id="clear">C</button>
+        <button class="btn op" data-value="+">+</button>
+
+        <button class="btn equal" id="equal">=</button>
+    </div>
+</div>
+
+<script>
+    const buttons = document.querySelectorAll(".btn");
+const display = document.getElementById("display");
+
+let firstNum = "";
+let secondNum = "";
+let operator = "";
+let result = "";
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        let value = button.getAttribute("data-value");
+
+        // Clear button
+        if (button.id === "clear") {
+            firstNum = "";
+            secondNum = "";
+            operator = "";
+            result = "";
+            display.value = "";
+        }
+
+        else if (button.id === "equal") {
+
+            if (operator === "+") {
+                result = Number(firstNum) + Number(secondNum);
+            }
+            else if (operator === "-") {
+                result = Number(firstNum) - Number(secondNum);
+            }
+            else if (operator === "*") {
+                result = Number(firstNum) * Number(secondNum);
+            }
+            else if (operator === "/") {
+                if (Number(secondNum) === 0) {
+                    result = "Error";
+                } else {
+                    result = Number(firstNum) / Number(secondNum);
+                }
+            }
+
+            display.value = result;
+
+            
+            firstNum = result;
+            secondNum = "";
+            operator = "";
+        }
+        
+        else if (button.classList.contains("op")) {
+            operator = value;
+            display.value += value;
+        }
+        
+        else {
+            if (operator === "") {
+                firstNum += value;
+            } else {
+                secondNum += value;
+            }
+            display.value += value;
+        }
+    });
+});
+</script>
+</body>
+</html>
